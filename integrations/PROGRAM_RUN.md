@@ -188,6 +188,14 @@ The monitor supplies inspection evidence across chat sessions. Final publication
 still requires review of the full learning curve and the remaining historical
 test failures. A failed monitor does not justify interrupting the simulation.
 
+The verified helper was launched hidden on November 2 at 20:18:14 UTC from
+`C:/Users/reese/gats-program-monitor/run.cmd`, using local commit `13852e2`.
+Monitor PID 55980 (launcher 58036) retained writer PID 39292, segment 2.
+Its initial inspection at 20:18:15 UTC found all 480 cells successful, 3,634
+audit executions linked to graph evidence, 4,914 total observations and no
+errors. State was `watching`, `completion_current` false; no completion artifact
+was created. Search settings and the original simulation process were unchanged.
+
 ## If it stops
 
 A detached process does not survive a reboot, and may not survive the session

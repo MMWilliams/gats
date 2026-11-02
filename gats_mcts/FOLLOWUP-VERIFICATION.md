@@ -116,7 +116,7 @@ acceptance automatically. It must not restart, stop, or mutate the live writer.
 | Completion status may precede final report | run_program final-write order; independent monitor review | Same test command | Monitor retries the final-write gap, performs a final inspection after writer exit, and does not claim completion from status alone | Passed; gap waits for inspector completion and exit forces one final inspection |
 | Writer death, PID reuse, corrupt snapshots and duplicate monitors must be explicit | Existing single-writer rule and snapshot checker contract | Same test command | Retained process identity, no restart/kill; dead incomplete writer reports interruption; bounded inspection retries preserve errors; separate monitor OS lock rejects a second monitor | Passed; real Windows child-process handle and separate-process lock, PID/segment/reuse changes, missing/invalid PIDs, transient process-access error, three-error bound and retained event history |
 | Separate artifacts cannot overwrite program evidence | Previous inspector output-path finding | Same test command | Monitor destination outside the live directory and source database/sidecars; configuration bound to output and expected run; evidence/state/log writes confined to monitor directory | Passed; overlapping directories/source database paths and another run's configuration rejected |
-| Live detached monitoring survives chat completion | User's ongoing detached run, HANDOFF monitoring step | Launch verified helper hidden; inspect monitor PID/state and initial evidence | Exactly one monitor, initial 480-cell check valid/incomplete, active writer PID unchanged; no runtime source changes | Pending |
+| Live detached monitoring continues outside the launch shell | User's ongoing detached run, HANDOFF monitoring step | Launch verified helper hidden; inspect monitor PID/state and initial evidence | Exactly one monitor, initial 480-cell check valid/incomplete, active writer PID unchanged; no runtime source changes | Launched hidden at 20:18:14 UTC, monitor PID 55980 / launcher 58036, original writer 39292 unchanged. Initial inspection valid/incomplete: 480 successful cells, 3634 linked executions, 4914 observations, no errors or completion artifact. Full-run completion remains pending |
 | Preserve existing gates | Prior 99 passing / seven historical failures | `py -3.13 -m pytest tests -q -rN --tb=no --junitxml=results/program-monitor-tests.xml`; `git diff --check` | No new failure or skipped tests, archived/runtime sources unchanged | Exit 1: 124 passed, same seven historical failures, zero skipped, 131 collected, 35.112 s. compileall and diff --check pass; running runtime and archived-source diffs empty |
 
 Review caught assignment of the retained writer identity before process-probe
@@ -126,3 +126,11 @@ a test-helper cleanup error (double communicate on an already-closed child pipe)
 the helper was corrected and all 25 targeted checks pass. Windows process identity
 and lock exclusion were exercised with real subprocesses; Linux /proc support
 is implemented but untested on this Windows host.
+
+The monitor code was committed as `13852e2` and fast-forwarded to local master.
+The original writer's code/settings and process were unchanged. Its launcher is
+`C:/Users/reese/gats-program-monitor/run.cmd`; inspection/state/event artifacts
+are in that separate directory. A detached helper is not a registered scheduled
+task and is not promised to survive reboot. Overall repository conclusion is
+still **failed verification** because of the seven historical tests; monitor
+checks pass and the 95-month acceptance is still pending.
