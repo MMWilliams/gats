@@ -17,7 +17,7 @@ calibration's roughly seven minutes. Work is isolated in
 | Incomplete attempts, partial writes and concurrent writers do not corrupt checkpoints | Inferred process interruption and shared-output risks | `py -3.13 -m pytest tests/test_program.py -q` | Retry event IDs differ; damaged receipts/abstract continuity rejected before mutation; a second process cannot acquire the output lock | Passed: incomplete low-level evidence retained under s1 and new attempt under s2; torn JSONL rejected; separate Python process excluded by OS lock; failed atomic replacement retains original snapshot |
 | Planning status and repaired plans are durable | Live status remains unchanged throughout hour-long planning; repair suffix previously only in memory | `py -3.13 -m pytest tests/test_program.py -q` | Search progress appears in atomic status snapshots; saved repair survives interruption | Passed: seven search snapshots before any action, repair saved before next execution and resumed after injected crash |
 | Existing model, graph, runtime and research evidence | Existing full suite and frozen sources | `py -3.13 -m pytest tests -q -rN --tb=no --junitxml=results/followup-tests.xml`; `py -3.13 -m integrations.run_deep`; git diff of archived sources | No new failures; all deep gates pass; historical experiment bytes unchanged | Full suite exit 1: 77 passed, seven historical failures, zero skipped (84 collected, 23.7 s). Deep gate exit 0: ALL LAYERS PASSED, 136.8 s. No diff in experiments or paper; compileall and git diff --check exit 0 |
-| Live continuation | Project handoff, 95 months x two cases | Back up SQLite and journals; exercise `run_program(95, 2, copy, copy/shared.sqlite, resume=True, limit=0)` on a separate copy, then resume live runtime and check status | Prior 288 cells preserved, program advances, no integrity errors; completion only when all 9120 cells succeed | Backup and isolated migration passed at 18:14 UTC: 288 successful cells, three identical month reports, unchanged abstract journal and 3,461 observations, no integrity errors. Live restart and eventual completion pending |
+| Live continuation | Project handoff, 95 months x two cases | Back up SQLite and journals; exercise `run_program(95, 2, copy, copy/shared.sqlite, resume=True, limit=0)` on a separate copy, then resume live runtime and check status | Prior 288 cells preserved, program advances, no integrity errors; completion only when all 9120 cells succeed | Backup and isolated migration passed at 18:14 UTC: 288 successful cells, three identical month reports, unchanged abstract journal and 3,461 observations, no integrity errors. Same counts verified after stopping old PID 57996. Commit 2e125f9 merged locally; PID 39292 resumed at 18:19:03 UTC, segment 2, and completed two planning searches by 18:20:37. Full month/completion pending |
 
 The legacy paper checks target frozen experiments and withdrawn numerical
 contracts. They remain visible while this live-run correctness/performance work
@@ -44,6 +44,9 @@ Its manifest contains file hashes; SQLite was copied through its backup API whil
 the live process remained in planning. Migration was exercised only on
 `results/20261102T181410Z-before-resume`; the evidence is
 `results/live-resume-validation.json`.
+Copies of the JUnit report, profile and migration evidence are also in the main
+checkout's `results`; `results/followup-deep-results.json` preserves this deep
+gate's output. Deployment evidence is `results/live-resume-deployed.json`.
 
 Manual review covered every changed runtime path and caller, the unchanged
 48-simulation/search-depth-104 program budget, hash/source reconstruction,

@@ -85,7 +85,18 @@ A SQLite backup and hashed copies of the journals/plans/status/report are at
 `C:/Users/reese/gats-program-backups/20261102T181410Z-before-resume`. Resume was
 validated on a separate copy: all 288 cells retained, original monthly summaries
 and abstract journal unchanged, all 3,461 graph observations retained, and no
-graph integrity errors. The live restart is pending at this documentation point.
+graph integrity errors.
+
+The repairs were committed as `2e125f9` and fast-forwarded into local master.
+The original writer (PID 57996) was stopped at 18:18 UTC only after its checkpoint
+matched that backup. A second validation after it stopped found the same 288
+cells, three audit segments and 3,461 graph observations. The existing launcher
+resumed the repaired runtime at 18:19:03 UTC as PID 39292, segment 2. Only the
+unfinished month-4 planning was restarted; its original plan had not been saved.
+At 18:20:37 UTC the new planner had completed two searches and 100,000 model
+requests in 93.7 seconds. The report retained all 288 successful legacy cells and
+the original three month summaries. A full optimized month and final completion
+remain pending. No follow-up changes have been pushed.
 
 ## If it stops
 
