@@ -102,3 +102,27 @@ The inspector's 22 targeted checks pass. The full suite remains **failed
 verification** because of the seven unchanged historical failures; final 95-month
 acceptance is pending. Prior deep-gate evidence remains applicable to unchanged
 runtime code; it was not rerun for this standalone inspection command and docs.
+
+## Background completion monitoring
+
+The 95-month run remains active and takes multiple days at measured rates.
+Repeated chat checks do not provide continued monitoring between sessions. Add
+a separate read-only monitor that uses the existing inspector and records final
+acceptance automatically. It must not restart, stop, or mutate the live writer.
+
+| Requirement or material risk | Source | Runnable check | Explicit pass criterion | Result/evidence |
+| --- | --- | --- | --- | --- |
+| Validate each new month and final acceptance without executing work | HANDOFF completion goal and observed long runtime | `py -3.13 -m pytest tests/test_program_monitor.py -q` | Real interrupted/completed fixture inspected; final artifact only when the inspector proves complete; output/database/receipt bytes remain unchanged by monitoring | Passed as part of 25 monitor checks; real small completed/partial programs and unchanged existing evidence bytes |
+| Completion status may precede final report | run_program final-write order; independent monitor review | Same test command | Monitor retries the final-write gap, performs a final inspection after writer exit, and does not claim completion from status alone | Passed; gap waits for inspector completion and exit forces one final inspection |
+| Writer death, PID reuse, corrupt snapshots and duplicate monitors must be explicit | Existing single-writer rule and snapshot checker contract | Same test command | Retained process identity, no restart/kill; dead incomplete writer reports interruption; bounded inspection retries preserve errors; separate monitor OS lock rejects a second monitor | Passed; real Windows child-process handle and separate-process lock, PID/segment/reuse changes, missing/invalid PIDs, transient process-access error, three-error bound and retained event history |
+| Separate artifacts cannot overwrite program evidence | Previous inspector output-path finding | Same test command | Monitor destination outside the live directory and source database/sidecars; configuration bound to output and expected run; evidence/state/log writes confined to monitor directory | Passed; overlapping directories/source database paths and another run's configuration rejected |
+| Live detached monitoring survives chat completion | User's ongoing detached run, HANDOFF monitoring step | Launch verified helper hidden; inspect monitor PID/state and initial evidence | Exactly one monitor, initial 480-cell check valid/incomplete, active writer PID unchanged; no runtime source changes | Pending |
+| Preserve existing gates | Prior 99 passing / seven historical failures | `py -3.13 -m pytest tests -q -rN --tb=no --junitxml=results/program-monitor-tests.xml`; `git diff --check` | No new failure or skipped tests, archived/runtime sources unchanged | Exit 1: 124 passed, same seven historical failures, zero skipped, 131 collected, 35.112 s. compileall and diff --check pass; running runtime and archived-source diffs empty |
+
+Review caught assignment of the retained writer identity before process-probe
+creation succeeded. Assignment now happens after successful creation; a regression
+checks retry after a temporary process-access error. The first targeted run had
+a test-helper cleanup error (double communicate on an already-closed child pipe);
+the helper was corrected and all 25 targeted checks pass. Windows process identity
+and lock exclusion were exercised with real subprocesses; Linux /proc support
+is implemented but untested on this Windows host.

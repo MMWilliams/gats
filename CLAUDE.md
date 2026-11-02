@@ -79,3 +79,11 @@ all 9,120 unique successful cells, 95 closed months, 9,215 abstract executions,
 audit replay and corresponding graph evidence. Inspection does not resume the
 writer. Old receipts lack some metrics: retain unknown values instead of inventing
 zeros. Record the full learning curve before committing/pushing a final result.
+
+The separate read-only monitor uses `C:/Users/reese/gats-program-monitor` for
+its own lock, status and inspection artifacts. Its completion artifact must come
+from the acceptance checker, never just the writer's status label. The writer
+can finalize status before the final report is durable. Monitor interruption or
+failure does not authorize stopping or restarting the simulation. Check its
+status and actual process before launching another monitor; keep all monitor
+outputs outside the simulation directory and source database paths.

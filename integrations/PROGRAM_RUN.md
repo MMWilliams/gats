@@ -112,6 +112,7 @@ not general perfection or a new-domain learning curve.
 | 2 (original runtime) | 3713.9 | 5.0 | 96/96 | 2734 |
 | 3 (original runtime) | 3545.3 | 6.2 | 96/96 | 3461 |
 | 4 (repaired runtime) | 2720.3 | 9.0 | 96/96 | 4188 |
+| 5 (repaired runtime) | 3353.7 | 9.1 | 96/96 | 4914 |
 
 At month 4's measured rate, the remaining 91 months would take approximately
 69 hours from its close: `91 * (2720.3 + 9.0) / 3600 = 68.99`. This is a
@@ -139,6 +140,53 @@ The checker copies stable checkpoint bytes and takes a read-only SQLite backup
 into memory. It validates the copy and records file/graph hashes. SQLite may
 create its normal WAL/shared-memory coordination sidecars; inspection adds no
 execution observations or program writes.
+
+### Month 5 follow-up
+
+Month 5 completed with all 96 cells successful, 629 guarded executions, zero
+explorations/model surprises/replans and 32 declared-contract drift events.
+Its 3353.7 seconds of planning (55.9 minutes) exceeded month 4's 45.3 minutes;
+execution took 9.1 seconds. L1 served 30,685 predictions, L1r 1,346 and L2 four.
+The one fewer execution came from task t45, case a (six actions versus seven
+in month 4). The audit establishes successful completion, not a causal claim
+about learning from that one-step difference.
+
+Inspection on November 2 at 20:08 UTC validated all 480 completed cells, 485
+abstract executions and their corresponding graph evidence. The same writer
+continued into month 6. With 90 months remaining at month 5's close, the rates
+observed in optimized months 4 and 5 imply approximately 68.2 to 84.1 hours
+remaining. This two-observation range is neither a confidence interval nor a
+completion guarantee. The new observation reinforces why the earlier 12-hour
+estimate should not be used.
+
+### Read-only background monitor
+
+`integrations.monitor_program` inspects immediately, then whenever the monthly
+report changes. It polls every 60 seconds and checks again during finalization
+or after writer exit. A retained process identity prevents PID reuse from being
+mistaken for the original writer. Three consecutive inspection failures stop the
+monitor with the errors preserved. It never starts, stops or resumes the writer.
+
+```powershell
+py -3.13 -m integrations.monitor_program --output C:/Users/reese/gats-program --destination C:/Users/reese/gats-program-monitor --months 95 --cases 2
+```
+
+All monitor artifacts stay outside the simulation directory. Its own OS lock
+excludes a duplicate monitor, and its configuration binds it to the expected run.
+`state.json` records its PID, writer identity and status; `progress.json` holds
+the last inspection; `events.jsonl` retains inspection and error events.
+`completion.json` is written only after the acceptance checker proves completion.
+Check `state.json` for `status: complete` and `completion_current: true`; an old
+completion file by itself does not establish current acceptance after a restart.
+
+```powershell
+Get-Content C:/Users/reese/gats-program-monitor/state.json
+Get-Content C:/Users/reese/gats-program-monitor/progress.json
+```
+
+The monitor supplies inspection evidence across chat sessions. Final publication
+still requires review of the full learning curve and the remaining historical
+test failures. A failed monitor does not justify interrupting the simulation.
 
 ## If it stops
 
