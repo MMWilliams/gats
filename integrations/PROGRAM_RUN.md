@@ -95,8 +95,50 @@ resumed the repaired runtime at 18:19:03 UTC as PID 39292, segment 2. Only the
 unfinished month-4 planning was restarted; its original plan had not been saved.
 At 18:20:37 UTC the new planner had completed two searches and 100,000 model
 requests in 93.7 seconds. The report retained all 288 successful legacy cells and
-the original three month summaries. A full optimized month and final completion
-remain pending. No follow-up changes have been pushed.
+the original three month summaries. No follow-up changes have been pushed.
+
+### First full optimized month
+
+Month 4 closed at 19:04:32 UTC, with 2720.3 seconds of planning (45.3 minutes)
+and 9.0 seconds of execution. All 96 cells succeeded: 630 guarded executions,
+zero explorations, zero model surprises, zero replans, and 32 observed deviations
+from published contracts. Model queries were served by L1 30,667 times, L1r 1,346
+times, and L2 four times. This measures reuse of learned deterministic workflows,
+not general perfection or a new-domain learning curve.
+
+| Month | Planning seconds | Execution seconds | Successful cells | Graph observations |
+| --- | ---: | ---: | ---: | ---: |
+| 1 (original runtime) | 3953.1 | 5.8 | 96/96 | 2007 |
+| 2 (original runtime) | 3713.9 | 5.0 | 96/96 | 2734 |
+| 3 (original runtime) | 3545.3 | 6.2 | 96/96 | 3461 |
+| 4 (repaired runtime) | 2720.3 | 9.0 | 96/96 | 4188 |
+
+At month 4's measured rate, the remaining 91 months would take approximately
+69 hours from its close: `91 * (2720.3 + 9.0) / 3600 = 68.99`. This is a
+conditional estimate from one optimized month, not a deadline. Machine load,
+later-month costs, growing evidence and interruption can change the rate. The
+earlier 1.915x first-decision probe is not a measured whole-program speedup.
+Elapsed-run accounting still starts at 13:52:09 UTC and includes the abandoned
+original month-4 planning, the deployment gap and resumed computation.
+
+Read-only inspection at 19:30:16 UTC independently replayed 384 successful cells
+and 388 abstract executions, and linked all 2,908 low-level plus abstract execution
+records to matching graph provenance and transitions. The graph contained 51
+catalogs, 5,856 states, 4,188 observations and 1,941 cached predictions, with no
+integrity errors. The run was still planning month 5. Metrics absent from the
+first three months' legacy cell receipts remain unavailable for independent
+per-cell verification, even though their original monthly aggregates are retained.
+
+Inspect without resuming or altering program evidence:
+
+```powershell
+py -3.13 -m integrations.check_program --output C:/Users/reese/gats-program --months 95 --cases 2 --json results/program-progress.json
+```
+
+The checker copies stable checkpoint bytes and takes a read-only SQLite backup
+into memory. It validates the copy and records file/graph hashes. SQLite may
+create its normal WAL/shared-memory coordination sidecars; inspection adds no
+execution observations or program writes.
 
 ## If it stops
 
@@ -131,6 +173,16 @@ give the learning curve: explorations and surprises per month, predictions
 served by L1, L1r and L2, planning seconds, and the growing observation count.
 `python -m gats_mcts inspect --database C:/Users/reese/gats-program/shared.sqlite`
 validates the graph.
+
+Require all completion criteria, including audit-to-graph correspondence:
+
+```powershell
+py -3.13 -m integrations.check_program --output C:/Users/reese/gats-program --months 95 --cases 2 --require-complete --json results/program-completion.json
+```
+
+Exit 0 means completed and verified, exit 2 means valid but incomplete, and exit 1
+means invalid evidence. Without `--require-complete`, exit 0 means only that the
+current checkpoint passes inspection. Do not treat a progress check as completion.
 
 ## Limits
 

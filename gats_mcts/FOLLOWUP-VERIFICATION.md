@@ -60,3 +60,45 @@ effect idempotency are outside this synthetic program's verified contract.
 Overall repository conclusion: **failed verification**, due to the same seven
 historical paper checks. The checkpoint and heuristic acceptance checks pass;
 the 95-month run is not complete and its final acceptance remains pending.
+
+## Completion inspection follow-up
+
+The resumed writer completed month 4 at 19:04:32 UTC: 96 successful cells,
+2720.3 seconds planning and 9.0 seconds execution. The next change adds a
+read-only acceptance command; it does not alter the running planner or its
+budgets. Checks below are established before implementation.
+
+| Requirement or material risk | Source | Runnable check | Explicit pass criterion | Result/evidence |
+| --- | --- | --- | --- | --- |
+| Prove completion against the requested size, not a status label | HANDOFF: 95 months, 9120 unique successful cells, 9215 abstract executions | `py -3.13 -m pytest tests/test_program_check.py -q` | A completed small real program passes; partial runs, forged completion labels, missing cells/months and changed configuration cannot pass completion | Passed; 22 inspector checks, including real completed and interrupted programs, forged labels, missing reports and altered status counts |
+| Check evidence and aggregate reports independently | HANDOFF audit/graph criterion; inferred risk of an internally valid graph missing journal provenance | Same test command | Sandbox replay validates all receipts and abstract chains; each execution links to a graph observation with matching source, action and state; altered reports or missing graph evidence fail | Passed; corrupt audit, plan, aggregates, source hashes, state facts and deleted observations all rejected |
+| Inspect a live run without changing its evidence | Existing single-writer rule; active PID 39292 | Same test command; `py -3.13 -m integrations.check_program --output C:/Users/reese/gats-program --months 95 --cases 2 --json results/program-progress.json` | All existing evidence bytes unchanged; only SQLite coordination sidecars may be created, without new WAL transactions; snapshot instability rejected/retried, absent database not created; live result distinguishes progress from complete | Passed; evidence bytes unchanged, unstable snapshots and unsafe output destinations rejected. Live check passes with complete=false; adding --require-complete returns 2 |
+| Retain honest legacy metrics and full-run timing | Existing legacy receipt contract; first optimized month | Same test command; review PROGRAM_RUN.md against report and plan files | Unknown legacy metrics remain unverified, no zeros invented; full-month measurement and conditional estimate distinguish probe speedup and interrupted computation | Passed; legacy unavailable metrics explicitly listed. Reviewed month-4 measurement and conditional 68.99-hour estimate; original start time and interrupted computation retained |
+| Preserve existing runtime behavior and failed historical gates | Prior 77 passing / seven historical failures; no runtime edits | `py -3.13 -m pytest tests -q -rN --tb=no --junitxml=results/program-check-tests.xml`; `git diff --check` | No new failure, zero skipped, no edits to frozen experiments or runtime | Full suite exit 1: 99 passed, same seven historical failures, zero skipped, 106 collected, 42.295 s. compileall and diff --check pass. Runtime and frozen-source diffs empty |
+| Stored models remain compatible with the actual workflow contracts | Independent review reproduced complete=true after changing the program catalog model version to -1 | `py -3.13 -m pytest tests/test_program_check.py -q` | Altered model policy or effects fail acceptance for both program and workstream catalogs; missing unstarted task catalogs remain allowed | Passed; six catalog mutation checks cover version, min_support and published effects in both program and task namespaces |
+
+The first inspector test run had 14 passes and one failure: a strict directory
+equality assertion rejected SQLite-created `-shm` and empty `-wal` files. SQLite's
+[read-only WAL documentation](https://sqlite.org/wal.html#read_only_databases)
+explicitly permits those sidecars. The revised check preserves every existing
+byte, permits only these two new files, and requires any new WAL to be empty.
+It does not permit changed journals, reports, database content or new transactions.
+The initial live inspection passed: 384 successful cells, 388 abstract executions,
+2,908 audited executions matched to graph evidence, 4,188 total observations,
+zero errors. It correctly reports incomplete rather than claiming all 95 months.
+
+Independent review also found that `--json` could overwrite a source database
+outside the run directory. The CLI now rejects the database and its SQLite
+sidecars as evidence destinations, with a regression that preserves source bytes.
+Catalog compatibility now compares against fresh runtime catalogs in a separate
+empty graph rather than trusting the stored catalog or only its action names.
+
+Final live inspection at 19:37 UTC: checkpoint valid, complete=false, same 384
+successful cells and 2,908 linked executions. `--require-complete` returned 2
+(explicitly forwarded through PowerShell with `exit $LASTEXITCODE`). Evidence:
+`results/program-progress.json`, including checkpoint hashes and graph digest
+`d26f366fa4ee27e18fb7ed716223814065e7008164403402d01963afa9dfa987`.
+The inspector's 22 targeted checks pass. The full suite remains **failed
+verification** because of the seven unchanged historical failures; final 95-month
+acceptance is pending. Prior deep-gate evidence remains applicable to unchanged
+runtime code; it was not rerun for this standalone inspection command and docs.
