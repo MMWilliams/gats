@@ -3,8 +3,9 @@
 Started November 2, 2026 at 13:52 UTC (8:52 AM local) as a detached background
 process (`C:\Users\reese\gats-program\run.cmd`; a Windows scheduled task was
 not permitted in that session), from `C:\Users\reese\gats_clean\gats2` at
-master 70f0aa0, writing to `C:\Users\reese\gats-program`. Expected to finish
-about 11.5 to 12 hours later.
+master 70f0aa0, writing to `C:\Users\reese\gats-program`. The original
+11.5-to-12-hour estimate was wrong: it came from a two-month catalog and did
+not measure the cost of planning with all 95 months present.
 
 ```
 python -m integrations.run_program run --months 95 --cases 2 --output C:/Users/reese/gats-program --database C:/Users/reese/gats-program/shared.sqlite --resume
@@ -30,8 +31,9 @@ started from the corporate two-agent pass.
 
 ## How it works
 
-- Level 1 creates the month's plan with MCTS over the abstract actions (97
-  actions, horizon 97, 48 simulations per decision, one search per step).
+- Level 1 creates the month's plan with MCTS over the abstract actions (96
+  workstream tools plus 95 month-close tools in the catalog; 97 steps per
+  completed month, search depth 104, 48 simulations per decision).
   Calibration on two months: planning 452.7 s then 403.1 s, execution of the
   96 cells 5.0 s then 5.4 s, 192/192 cells successful, month 2 with no
   exploration and no surprise. The plan is created from live truth, saved to
@@ -52,9 +54,38 @@ python -m integrations.run_program status --output C:/Users/reese/gats-program
 Get-Content C:\Users\reese\gats-program\run.log -Tail 5
 ```
 
-`status.json` shows the month, the phase (planning or executing), the step
-index, cells completed and the chain head. Expected finish: about 11.5 to 12
-hours after the start in `started_at` (95 months x about 7.2 minutes).
+`status.json` shows the month, phase, step index, cells completed and chain
+head. The repaired runtime also records its PID, completed planning searches,
+model requests, and elapsed planning time after each search. Check the PID as
+well as the timestamp: one search can itself take time. The original runtime
+left the timestamp unchanged throughout planning.
+
+## November 2 follow-up
+
+At 18:14 UTC the original process was still planning month 4. Months 1-3
+completed all 288 cells successfully, with valid audit chains and no exploration
+or model surprises. Their measured planning times were 3953.1, 3713.9 and
+3545.3 seconds; execution took 5.8, 5.0 and 6.2 seconds. That rate implies a
+multi-day run, rather than the original estimate.
+
+The isolated follow-up stops h-add propagation once every goal cost is settled.
+A 95-month/two-case first-decision probe (two simulations, depth 104, alternating
+baseline/current runs) returned identical complete search results and 7,727
+model requests, taking median 12.745 seconds before and 6.656 after: 1.915x.
+This is not a full-month measurement or a new completion-time estimate. The
+actual run retains all 95 months, two cases, and 48 simulations per decision.
+
+The same follow-up repairs lost prior cell summaries, repeated completed cells
+after an interrupted journal append, and acceptance of corrupt audit records.
+All 27 heuristic/program checks pass. The deep integration gate passes; the full
+suite has 77 passing tests and the seven unchanged historical paper failures.
+See `gats_mcts/FOLLOWUP-VERIFICATION.md` for commands and limitations.
+
+A SQLite backup and hashed copies of the journals/plans/status/report are at
+`C:/Users/reese/gats-program-backups/20261102T181410Z-before-resume`. Resume was
+validated on a separate copy: all 288 cells retained, original monthly summaries
+and abstract journal unchanged, all 3,461 graph observations retained, and no
+graph integrity errors. The live restart is pending at this documentation point.
 
 ## If it stops
 
@@ -64,9 +95,22 @@ it: `schtasks /create /tn GATS-Program /tr C:\Users\reese\gats-program\run.cmd /
 then `schtasks /run /tn GATS-Program`). The launcher already passes
 `--resume`: the program state is rebuilt from `records.jsonl`,
 finished workstreams are not rerun, and the current month's plan is reused.
-Observation event ids carry a run-segment number, so a resumed month never
-collides with the records written before the interruption. Per-month audit
-chains are verified per segment.
+The repaired runtime validates configuration, every abstract chain segment,
+state/action continuity, and every cell receipt before continuing. It rebuilds
+the report from receipts and reuses completed cells. An observation committed
+just before its journal append is recovered by its original source hash, without
+counting it twice. Incomplete attempts use new segment-qualified event IDs.
+
+New receipts include hashed cell summaries. Old receipts retain their recovered
+success, execution, exploration and drift-event counts; unavailable per-cell
+timing, model usage and surprise metrics are null. Original month summaries are
+preserved. A month report interrupted after the close action can be recovered,
+with unavailable timing and historical graph size left null.
+
+Status, report, configuration and plans use atomic replacement; journal appends
+are flushed before advancing. One OS lock permits only one writer per output
+directory and releases automatically on process exit. A malformed or torn journal
+is rejected for explicit recovery, rather than silently dropping evidence.
 
 ## When it is done
 

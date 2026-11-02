@@ -192,7 +192,7 @@ class AuditedRuntime:
         return MCTSPlanner(self.world_model, simulations=self.budget,
                            max_depth=max(self.horizon, self.max_steps), seed=0)
 
-    def plan(self) -> Optional[List[str]]:
+    def plan(self, progress=None) -> Optional[List[str]]:
         """Produce a modeled plan without executing tools or creating evidence."""
         planner = self._planner()
         state, plan, seen = self.sys.observe(), [], set()
@@ -205,6 +205,8 @@ class AuditedRuntime:
             seen.add(state)
             result = planner.search(state, self.goal)
             self.search_results.append(result)
+            if progress is not None:
+                progress(len(self.search_results), result)
             if result.action is None:
                 return None
             prediction = self.world_model.predict(state, result.action)

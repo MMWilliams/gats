@@ -28,6 +28,7 @@ class AdditiveHeuristic:
         remaining = [len(pre) for pre, _, _ in self.operators]
         totals = [cost for _, _, cost in self.operators]
         fired = [False] * len(self.operators)
+        unsettled_goals = set(self.goal)
 
         def fire(index):
             fired[index] = True
@@ -43,6 +44,12 @@ class AdditiveHeuristic:
             cost, fact = heapq.heappop(queue)
             if cost != costs[fact]:
                 continue
+            # With positive operator costs, a popped fact has its final h-add
+            # cost. Other producers cannot improve it later. Stop only when
+            # EVERY goal is settled, not when a tentative goal cost is found.
+            unsettled_goals.discard(fact)
+            if not unsettled_goals:
+                break
             for index in self.watchers.get(fact, ()):
                 if fired[index]:
                     continue
