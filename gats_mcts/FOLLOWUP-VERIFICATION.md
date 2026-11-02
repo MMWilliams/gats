@@ -134,3 +134,36 @@ are in that separate directory. A detached helper is not a registered scheduled
 task and is not promised to survive reboot. Overall repository conclusion is
 still **failed verification** because of the seven historical tests; monitor
 checks pass and the 95-month acceptance is still pending.
+
+## Month 6 evidence review
+
+At 21:32 UTC on November 2, the existing acceptance command with
+`--require-complete --json results/program-month6-validation.json` returned 2:
+576 successful cells, six closed months, 582 abstract executions, 4362 linked
+execution records, 5642 graph observations, no integrity errors, incomplete.
+The monitor had already checked month 6 at 20:56:16 UTC and both original
+processes remained alive in the following chat session.
+
+One new surprise was diagnosed by rebuilding only the t17 namespace in a fresh
+in-memory graph with observations strictly before row 4959. Before that row,
+`send_for_esignature` had zero observations (88 other observations in the
+namespace), and L1 incorrectly predicted `nda_signed`. After the actual no-op
+observation, exact L2 reproduced the no-op, the published contract was quarantined,
+and a new case received no prediction rather than an unsupported repair. The
+episode recovered with a wet signature and finished successfully. An independent
+read-only review corroborated the receipt, history and source hash. Saved evidence:
+`results/month6-surprise-analysis.json`.
+
+A separate read transaction counted distinct namespace/action pairs against
+stored public catalogs: 330/385 corporate actions observed; reachable workflows
+322/369; 319 actions with at least two distinct pre-states, 11 with one. This
+does not measure exhaustive state coverage or structural domain variation.
+The full missing-action inventory is in
+`results/program-month6-action-coverage.json`. Review also corrected the backlog:
+B learned t22's drift; t17's first observed failure occurred in month 6a.
+
+Only documentation/backlog changed in this follow-up. No runtime, monitor,
+test or frozen research source was modified; no new test suite was warranted.
+The last full-suite result remains 124 passed and seven historical failures;
+the full 95-month run remains pending. These findings give no basis to claim
+perfect model coverage or to inject simulator knowledge into the live graph.

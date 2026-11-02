@@ -113,6 +113,7 @@ not general perfection or a new-domain learning curve.
 | 3 (original runtime) | 3545.3 | 6.2 | 96/96 | 3461 |
 | 4 (repaired runtime) | 2720.3 | 9.0 | 96/96 | 4188 |
 | 5 (repaired runtime) | 3353.7 | 9.1 | 96/96 | 4914 |
+| 6 (repaired runtime) | 3308.8 | 10.4 | 96/96 | 5642 |
 
 At month 4's measured rate, the remaining 91 months would take approximately
 69 hours from its close: `91 * (2720.3 + 9.0) / 3600 = 68.99`. This is a
@@ -158,6 +159,45 @@ observed in optimized months 4 and 5 imply approximately 68.2 to 84.1 hours
 remaining. This two-observation range is neither a confidence interval nor a
 completion guarantee. The new observation reinforces why the earlier 12-hour
 estimate should not be used.
+
+### Month 6: a newly encountered contract failure
+
+Month 6 closed at 20:55:55 UTC on November 2 with all 96 cells successful,
+631 guarded executions, zero exploration or monthly-plan repairs, one model surprise and
+33 declared-contract drift events. Planning took 3308.8 seconds, execution
+10.4 seconds; L1 served 30,688 predictions, L1r 1,349 and L2 five. The monitor
+independently checked the new month at 20:56:16 UTC: all 576 cells successful,
+582 abstract executions, 4,362 execution records matched to graph evidence,
+5,642 total observations and zero integrity errors. Both processes survived
+the preceding chat session and remained active while month 7 was planning.
+
+The surprise was `t17` (NDA), case a, `send_for_esignature`. The published
+contract promised `nda_signed`; the actual tool produced a no-op. This was
+the first observed execution of that action, even though 88 earlier observations
+existed elsewhere in the same task namespace. Earlier cases chose the working
+wet-signature route. The failed action is observation row 4959, event
+`program/t17/m006a/s2/4`, with audit hash
+`4cd56a5a74cb3f6a5851c71d98798c1af5b2fda6ee9eb91f12869ff8b682475b`.
+
+Historical reconstruction used a fresh in-memory graph containing only that
+namespace's observations before row 4959. It reproduced the incorrect L1
+prediction. After adding the actual no-op observation, the model quarantined
+the contract and returned the exact no-op through L2. A different case marker
+received no prediction: one observation did not establish a transferable repair.
+The real episode recovered through `collect_wet_signature` and `file_in_clm`;
+case b completed without a surprise. Evidence is saved in
+`results/month6-surprise-analysis.json`. No live model or graph was modified.
+
+Action coverage explains why successful repeated workflows are insufficient
+evidence of model completeness. Excluding the abstract program namespace, the
+corporate graph has observations for 330 of 385 declared task/action pairs
+(85.7%). Of the 369 actions in reachable workflows, 322 are observed and 47
+remain unobserved. There are 11 observed actions with only one observed pre-state;
+319 have at least two. Case-marker differences count as distinct pre-states,
+so these counts do not establish structurally varied domain coverage. See
+`results/program-month6-action-coverage.json` for the missing-action inventory.
+Follow-up coverage work belongs in a separately identified experiment; the
+current long-run evidence and budgets remain unchanged.
 
 ### Read-only background monitor
 

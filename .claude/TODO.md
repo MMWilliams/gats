@@ -3,8 +3,8 @@
 - Long-horizon program run (reese 11-02): 95 months x 2 cases started 13:52 UTC
   as a detached process (`C:\Users\reese\gats-program\run.cmd`); when it
   finishes, read `report.json`, record the learning curve and the month timing
-  in `integrations/PROGRAM_RUN.md`. If it died with the session, rerun run.cmd
-  (resumes). See `.claude/HANDOFF.md`.
+  in `integrations/PROGRAM_RUN.md`. If it died, follow the backup/validation and
+  restart steps in `.claude/HANDOFF.md`; preserve the sole active writer.
 - Program design follow-ups: months are structurally identical, so the monthly
   plan is the same ordering problem; add month-to-month variation (volume,
   capacity tokens such as limited legal or CFO slots) and real top-level drift.
@@ -15,9 +15,16 @@
   same instant are not exercised (WAL + busy timeout only tested sequentially
   and interleaved in one process).
 - Stochastic drift in the corporate panel (today's drift is deterministic).
-- t17 and t22: agent A's tie-breaks never executed the silently failing tool,
-  so its drift was learned only by B; consider a tie-break that prefers tools
-  with evidence.
+- Action coverage: agent B learned t22's silent failure; t17's e-signature
+  failure was first observed in month 6a of the program and handled by exact L2
+  evidence plus a wet-signature fallback. Earlier wording incorrectly said B
+  learned both. As of month 6, 47 actions in reachable workflows remain unobserved
+  and nine observed actions there have only one observed pre-state. Design a
+  separate bounded action/context-coverage experiment, including harmful or
+  unhelpful branches in isolated sandboxes; preserve the current long run.
+  The simulator also identifies t48/register_vehicle as an unobserved silent
+  failure. Treat this as audit knowledge, never fabricated execution evidence
+  or an oracle correction injected into the live graph.
 
 - Reconcile the seven pre-existing `tests/test_paper_claims.py` failures with
   the historical `experiments/run_gats_eval.py` interface. Preserve frozen
