@@ -122,6 +122,9 @@ not general perfection or a new-domain learning curve.
 | 12 (repaired runtime) | 2769.3 | 7.1 | 96/96 | 10004 |
 | 13 (repaired runtime) | 2798.4 | 7.7 | 96/96 | 10731 |
 | 14 (repaired runtime) | 2853.3 | 8.7 | 96/96 | 11457 |
+| 15 (repaired runtime) | 3825.7 | 10.6 | 96/96 | 12184 |
+| 16 (repaired runtime) | 3265.0 | 11.8 | 96/96 | 12911 |
+| 17 (repaired runtime) | 3481.3 | 8.5 | 96/96 | 13638 |
 
 At month 4's measured rate, the remaining 91 months would take approximately
 69 hours from its close: `91 * (2720.3 + 9.0) / 3600 = 68.99`. This is a
@@ -255,6 +258,17 @@ executions and 10,177 linked execution records, with no integrity errors. The
 graph contained 14,083 states and 11,457 observations. Writer and monitor
 remained healthy while month 15 planned. Evidence:
 `results/program-month14-validation.json`; the full 95-month run remains pending.
+
+Months 15-17 each completed 96/96 cells and 630 guarded executions with zero
+exploration, model surprises or monthly-plan repairs. Each recorded 32
+declared-contract drift events. The November 3 06:52:49 UTC monitor inspection
+validated all 1,632 completed episodes, 1,649 abstract executions and 12,358
+linked execution records, with zero integrity errors. The graph held 16,552
+states and 13,638 observations. Distinct observed corporate action pairs remained
+331, so the additional evidence did not close the previously identified action
+coverage gap. The original writer and monitor stayed active into month 18.
+Evidence: `results/program-month17-validation.json`. The variation in planning
+times remains a reason to treat earlier completion estimates as conditional.
 
 ### Read-only background monitor
 
