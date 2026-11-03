@@ -125,6 +125,11 @@ not general perfection or a new-domain learning curve.
 | 15 (repaired runtime) | 3825.7 | 10.6 | 96/96 | 12184 |
 | 16 (repaired runtime) | 3265.0 | 11.8 | 96/96 | 12911 |
 | 17 (repaired runtime) | 3481.3 | 8.5 | 96/96 | 13638 |
+| 18 (repaired runtime) | 3123.9 | 8.0 | 96/96 | 14365 |
+| 19 (repaired runtime) | 2920.7 | 7.3 | 96/96 | 15092 |
+| 20 (repaired runtime) | 2943.3 | 7.9 | 96/96 | 15819 |
+| 21 (repaired runtime) | 2944.6 | 8.2 | 96/96 | 16546 |
+| 22 (repaired runtime) | 2974.3 | 8.5 | 96/96 | 17273 |
 
 At month 4's measured rate, the remaining 91 months would take approximately
 69 hours from its close: `91 * (2720.3 + 9.0) / 3600 = 68.99`. This is a
@@ -269,6 +274,16 @@ states and 13,638 observations. Distinct observed corporate action pairs remaine
 coverage gap. The original writer and monitor stayed active into month 18.
 Evidence: `results/program-month17-validation.json`. The variation in planning
 times remains a reason to treat earlier completion estimates as conditional.
+
+Months 18-22 each completed 96/96 cells and 630 guarded executions with zero
+exploration, model surprises or monthly-plan repairs; each recorded 32 declared
+contract drift events. The November 3 11:02:00 UTC monitor inspection validated
+2,112 successful episodes, 2,134 abstract executions and 15,993 linked execution
+records without integrity errors. The graph contained 20,667 states and 17,273
+observations. A read-only query confirmed that distinct observed corporate
+actions remained 331. Both original processes remained healthy as month 23
+planned. Evidence: `results/program-month22-validation.json`. The 95-month
+acceptance remains pending; no runtime changes or intervention were needed.
 
 ### Read-only background monitor
 
