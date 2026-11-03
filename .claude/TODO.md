@@ -18,13 +18,14 @@
 - Action coverage: agent B learned t22's silent failure; t17's e-signature
   failure was first observed in month 6a of the program and handled by exact L2
   evidence plus a wet-signature fallback. Earlier wording incorrectly said B
-  learned both. As of month 6, 47 actions in reachable workflows remain unobserved
-  and nine observed actions there have only one observed pre-state. Design a
+  learned both. As of month 13, 46 actions in reachable workflows remain unobserved
+  and ten observed actions there have only one observed pre-state. Design a
   separate bounded action/context-coverage experiment, including harmful or
   unhelpful branches in isolated sandboxes; preserve the current long run.
-  The simulator also identifies t48/register_vehicle as an unobserved silent
-  failure. Treat this as audit knowledge, never fabricated execution evidence
-  or an oracle correction injected into the live graph.
+  The t48/register_vehicle silent failure was first executed in month 7b,
+  quarantined and handled through exact L2 plus register_in_person. Retain the
+  distinction between prior simulator audit knowledge and actual observed
+  evidence; never inject an oracle correction into the live graph.
 
 - Reconcile the seven pre-existing `tests/test_paper_claims.py` failures with
   the historical `experiments/run_gats_eval.py` interface. Preserve frozen

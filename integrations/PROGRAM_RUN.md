@@ -114,6 +114,13 @@ not general perfection or a new-domain learning curve.
 | 4 (repaired runtime) | 2720.3 | 9.0 | 96/96 | 4188 |
 | 5 (repaired runtime) | 3353.7 | 9.1 | 96/96 | 4914 |
 | 6 (repaired runtime) | 3308.8 | 10.4 | 96/96 | 5642 |
+| 7 (repaired runtime) | 3577.4 | 12.7 | 96/96 | 6370 |
+| 8 (repaired runtime) | 3370.6 | 11.0 | 96/96 | 7097 |
+| 9 (repaired runtime) | 3537.3 | 8.4 | 96/96 | 7823 |
+| 10 (repaired runtime) | 3333.2 | 10.0 | 96/96 | 8550 |
+| 11 (repaired runtime) | 2861.8 | 7.1 | 96/96 | 9277 |
+| 12 (repaired runtime) | 2769.3 | 7.1 | 96/96 | 10004 |
+| 13 (repaired runtime) | 2798.4 | 7.7 | 96/96 | 10731 |
 
 At month 4's measured rate, the remaining 91 months would take approximately
 69 hours from its close: `91 * (2720.3 + 9.0) / 3600 = 68.99`. This is a
@@ -198,6 +205,46 @@ so these counts do not establish structurally varied domain coverage. See
 `results/program-month6-action-coverage.json` for the missing-action inventory.
 Follow-up coverage work belongs in a separately identified experiment; the
 current long-run evidence and budgets remain unchanged.
+
+### Months 7-13: another first-use failure, then stable completion
+
+Month 13 closed at 03:07:48 UTC on November 3. All 1,248 episodes across the
+13 closed months succeeded; their monthly reports total 8,190 guarded executions,
+zero exploration steps and two model surprises (one each in months 6 and 7).
+There were no monthly-plan repairs. The original writer and monitor continued
+without restart, and the monitor validated every newly closed month. A fresh
+inspection at 03:38 UTC checked 1,261 abstract executions, matched 9,451 total
+execution records to graph evidence, and found zero integrity errors. The graph
+contained 13,261 states, 10,731 observations and 1,905 cached predictions. Month
+14 was planning; the 95-month completion check correctly returned 2, incomplete.
+
+Month 7's surprise was t48 fleet procurement, case b, `register_vehicle`.
+It was the first observation of this action, despite 142 earlier observations
+of other actions in that task. Event `program/t48/m007b/s2/6` is graph row 6338,
+with audit hash
+`3632da992b9129bc01de51bd8646047ea54ee77811ce100ed7e68a5a567910c5`.
+Historical replay using only prior observations reproduced L1's incorrect
+`vehicle_registered` prediction. The actual action was a no-op. After recording
+it, the model quarantined the published contract and supplied exact L2 no-op
+evidence with support one; fresh case contexts remained unmodeled, without an
+unsupported L1r repair. The episode completed using `register_in_person` and
+`place_in_service`. All twelve t48 episodes in months 8-13 used the working
+registration path and completed without surprises. No simulator-derived fact
+was injected into the live graph, and no runtime settings were changed.
+
+Action coverage rose to 331/385 corporate action pairs (86.0%). Reachable
+workflows have 323/369 actions observed, leaving 46 unobserved. Twelve observed
+actions have only one distinct pre-state, and 319 have at least two; these counts
+still do not establish structural/state coverage. The late failures illustrate
+the difference between goal completion and having tested every tool contract.
+
+The last three completed months averaged 2817.1 seconds including execution
+(47.0 minutes). If that rate persisted, 82 remaining months would take about
+64.2 hours from month 13's close. This is conditional and does not exclude later
+slowdowns, interruptions or additional surprises. Evidence is saved in
+`results/program-month13-validation.json`,
+`results/program-month13-action-coverage.json` and
+`results/month7-surprise-analysis.json`.
 
 ### Read-only background monitor
 

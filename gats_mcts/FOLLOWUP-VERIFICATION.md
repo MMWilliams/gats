@@ -167,3 +167,33 @@ test or frozen research source was modified; no new test suite was warranted.
 The last full-suite result remains 124 passed and seven historical failures;
 the full 95-month run remains pending. These findings give no basis to claim
 perfect model coverage or to inject simulator knowledge into the live graph.
+
+## Months 7-13 evidence review
+
+At 03:38 UTC on November 3, the unchanged completion checker returned 2 with
+`--require-complete --json results/program-month13-validation.json`: checkpoint
+valid, 1248 successful cells, 13 closed months, 1261 abstract executions,
+9451 linked execution records, 10731 observations and zero integrity errors.
+The original writer/monitor processes remained alive, and monitor events show
+each newly closed month inspected without error. Completion of all 95 months
+remains pending.
+
+Independent read-only review and a fresh in-memory reconstruction confirmed
+the month-7 t48/register_vehicle surprise: graph row 6338 was that action's
+first observation, with 142 earlier observations of other t48 actions. L1
+predicted vehicle_registered; actual execution was a no-op. Adding only that
+observation quarantined the L1 contract, produced exact L2 no-op evidence with
+support one, and left fresh contexts unmodeled. The real episode recovered via
+register_in_person. Subsequent twelve t48 episodes through month 13 succeeded
+on that working path, with no surprises. Historical reconstruction asserted
+zero earlier action observations, the L1 mismatch, quarantine, exact L2 and
+fresh-context abstention; all assertions passed. Evidence:
+`results/month7-surprise-analysis.json`.
+
+A separate read transaction measured 331/385 corporate actions observed and
+323/369 among reachable workflows. Twelve observed actions have one distinct
+pre-state; 319 have at least two. The inventory is saved in
+`results/program-month13-action-coverage.json`. Documentation/backlog were
+updated; no implementation or test source changed. Prior full-suite evidence
+(124 passes, seven historical failures) remains applicable and remains a failed
+repository gate. No new test run or live intervention was necessary.
