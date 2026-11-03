@@ -121,6 +121,7 @@ not general perfection or a new-domain learning curve.
 | 11 (repaired runtime) | 2861.8 | 7.1 | 96/96 | 9277 |
 | 12 (repaired runtime) | 2769.3 | 7.1 | 96/96 | 10004 |
 | 13 (repaired runtime) | 2798.4 | 7.7 | 96/96 | 10731 |
+| 14 (repaired runtime) | 2853.3 | 8.7 | 96/96 | 11457 |
 
 At month 4's measured rate, the remaining 91 months would take approximately
 69 hours from its close: `91 * (2720.3 + 9.0) / 3600 = 68.99`. This is a
@@ -245,6 +246,15 @@ slowdowns, interruptions or additional surprises. Evidence is saved in
 `results/program-month13-validation.json`,
 `results/program-month13-action-coverage.json` and
 `results/month7-surprise-analysis.json`.
+
+Month 14 also completed all 96 cells: 629 guarded executions, zero exploration,
+surprises or monthly-plan repairs, and 32 declared-contract drift events.
+Planning took 2853.3 seconds and execution 8.7 seconds. The monitor's November 3
+03:55:34 UTC inspection validated all 1,344 completed episodes, 1,358 abstract
+executions and 10,177 linked execution records, with no integrity errors. The
+graph contained 14,083 states and 11,457 observations. Writer and monitor
+remained healthy while month 15 planned. Evidence:
+`results/program-month14-validation.json`; the full 95-month run remains pending.
 
 ### Read-only background monitor
 
