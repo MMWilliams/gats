@@ -5,7 +5,9 @@ process (`C:\Users\reese\gats-program\run.cmd`; a Windows scheduled task was
 not permitted in that session), from `C:\Users\reese\gats_clean\gats2` at
 master 70f0aa0, writing to `C:\Users\reese\gats-program`. The original
 11.5-to-12-hour estimate was wrong: it came from a two-month catalog and did
-not measure the cost of planning with all 95 months present.
+not measure the cost of planning with all 95 months present. It finished
+November 6 at 02:49 UTC, about 85 hours after the original start; see
+"Final result: 95 months complete" at the end.
 
 ```
 python -m integrations.run_program run --months 95 --cases 2 --output C:/Users/reese/gats-program --database C:/Users/reese/gats-program/shared.sqlite --resume
@@ -130,6 +132,38 @@ not general perfection or a new-domain learning curve.
 | 20 (repaired runtime) | 2943.3 | 7.9 | 96/96 | 15819 |
 | 21 (repaired runtime) | 2944.6 | 8.2 | 96/96 | 16546 |
 | 22 (repaired runtime) | 2974.3 | 8.5 | 96/96 | 17273 |
+| 23 (repaired runtime) | 3052.7 | 9.9 | 96/96 | 18000 |
+| 24 (repaired runtime) | 2491.7 | 6.7 | 96/96 | 18727 |
+| 25 (repaired runtime) | 2182.5 | 8.0 | 96/96 | 19454 |
+| 26 (repaired runtime) | 2273.9 | 8.5 | 96/96 | 20181 |
+| 27 (repaired runtime) | 2150.1 | 6.5 | 96/96 | 20908 |
+| 28 (repaired runtime) | 2863.3 | 8.9 | 96/96 | 21634 |
+| 29 (repaired runtime) | 3284.0 | 11.5 | 96/96 | 22361 |
+| 30 (repaired runtime) | 3181.7 | 10.8 | 96/96 | 23088 |
+| 31 (repaired runtime) | 3417.6 | 11.2 | 96/96 | 23814 |
+| 32 (repaired runtime) | 3405.0 | 12.9 | 96/96 | 24540 |
+| 33 (repaired runtime) | 3416.9 | 13.1 | 96/96 | 25266 |
+| 34 (repaired runtime) | 3666.8 | 9.4 | 96/96 | 25993 |
+| 35 (repaired runtime) | 3892.8 | 10.3 | 96/96 | 26719 |
+| 36 (repaired runtime) | 3515.3 | 9.2 | 96/96 | 27446 |
+| 37 (repaired runtime) | 2791.5 | 7.9 | 96/96 | 28173 |
+| 38 (repaired runtime) | 2746.0 | 9.0 | 96/96 | 28900 |
+| 39 (repaired runtime) | 2484.3 | 10.2 | 96/96 | 29627 |
+| 40 (repaired runtime) | 2615.0 | 11.3 | 96/96 | 30354 |
+| 41 (repaired runtime) | 2724.7 | 14.4 | 96/96 | 31081 |
+| 42 (repaired runtime) | 3649.7 | 15.6 | 96/96 | 31808 |
+| 43 (repaired runtime) | 4079.6 | 16.2 | 96/96 | 32535 |
+| 44 (repaired runtime) | 4307.1 | 10.9 | 96/96 | 33262 |
+| 45 (repaired runtime) | 3507.7 | 12.5 | 96/96 | 33989 |
+| 46 (repaired runtime) | 3140.1 | 9.3 | 96/96 | 34716 |
+| 47 (repaired runtime) | 2973.9 | 10.4 | 96/96 | 35443 |
+| 48 (repaired runtime) | 3554.6 | 9.3 | 96/96 | 36170 |
+| 49 (repaired runtime) | 3576.6 | 10.0 | 96/96 | 36896 |
+| 50 (repaired runtime) | 4062.6 | 13.2 | 96/96 | 37622 |
+| 51 (repaired runtime) | 3158.3 | 10.9 | 96/96 | 38348 |
+| 52 (repaired runtime) | 2891.4 | 9.7 | 96/96 | 39075 |
+| 53 (repaired runtime) | 3162.5 | 12.4 | 96/96 | 39802 |
+| 54 (repaired runtime) | 3990.4 | 13.4 | 96/96 | 40529 |
 
 At month 4's measured rate, the remaining 91 months would take approximately
 69 hours from its close: `91 * (2720.3 + 9.0) / 3600 = 68.99`. This is a
@@ -285,6 +319,63 @@ actions remained 331. Both original processes remained healthy as month 23
 planned. Evidence: `results/program-month22-validation.json`. The 95-month
 acceptance remains pending; no runtime changes or intervention were needed.
 
+### Months 23-41: continued completion without new surprises
+
+The November 4 02:53:05 UTC acceptance check validated 41 closed months,
+3,936 successful cells, 3,977 abstract executions and 29,801 graph-linked
+execution records, with zero integrity errors. The graph contained 36,299
+states, 31,081 observations and 1,905 cached predictions. The checker returned
+2 with `--require-complete`: this checkpoint is valid, but the 95-month goal
+is incomplete. Evidence: `results/program-month41-validation.json`.
+
+Months 23-41 added 1,824 successful cells and 11,965 guarded executions.
+Every month had zero exploration, model surprises or monthly-plan repairs,
+and 32 declared-contract drift events. Across all 41 months the reports total
+25,824 guarded executions and the same two model surprises from months 6 and 7.
+Repeated workflow completion still does not establish exhaustive action or
+context coverage; no new action-coverage measurement was taken this review.
+
+Writer PID 39292 and monitor PID 55980 remained active without restart;
+month 42 was planning and the monitor reported zero consecutive errors.
+At inspection, 37.0 hours had elapsed from the original November 2 start,
+including abandoned planning and the deployment gap. The last three months
+averaged 2,620.0 seconds including execution (43.7 minutes). At that rate,
+54 months would take about 39.3 hours from month 41's close. This is conditional;
+the full-run learning curve and final elapsed timing remain pending.
+
+Month 42 also completed all 96 cells with 630 guarded executions, zero
+exploration/model surprises/monthly-plan repairs, and 32 contract drift events.
+Planning took 3649.7 seconds and execution 15.6 seconds. A fresh November 4
+04:48:50 UTC check validated 4,032 successes, 4,074 abstract executions and
+30,528 graph-linked records without integrity errors. The graph held 37,122
+states and 31,808 observations. The monitor independently accepted month 42
+at 03:42:29 UTC. Both processes remained active while month 43 planned.
+Evidence: `results/program-month42-validation.json`; `--require-complete`
+returned 2, valid but incomplete. The latest three closed months averaged
+3010.2 seconds including execution: conditionally 44.3 hours for the remaining
+53 months from month 42's close. Planning variation continues; this is not a
+deadline. The original start remains the basis for final elapsed accounting.
+
+Month 43 completed the same 96/96 cells and 630 guarded executions, again with
+zero exploration, surprises or monthly-plan repairs and 32 drift events.
+Planning took 4079.6 seconds and execution 16.2 seconds. The November 4
+04:50:40 UTC monitor inspection validated 4,128 successes, 4,171 abstract
+executions and 31,255 graph-linked records, with zero integrity errors. The
+graph contained 37,945 states and 32,535 observations. Evidence:
+`results/program-month43-validation.json` (preserved monitor snapshot).
+At 05:02 UTC both processes were healthy and month 44 was planning. No runtime
+settings or sources were changed; the 95-month acceptance remains pending.
+
+Month 44 completed all 96 cells and 630 guarded executions, with zero exploration,
+model surprises or monthly-plan repairs and 32 drift events. Planning took
+4307.1 seconds and execution 10.9 seconds. L1 served 30,497 predictions, L1r
+1,343 and L2 four. The November 4 06:02:50 UTC monitor inspection validated
+4,224 successes, 4,268 abstract executions and 31,982 graph-linked records, with
+zero integrity errors. The graph had 38,768 states, 33,262 observations and 1,905
+cached predictions. Evidence: `results/program-month44-validation.json`
+(preserved monitor snapshot). At 06:05 UTC both processes were healthy and
+month 45 was planning. No live runtime source or configuration changed.
+
 ### Read-only background monitor
 
 `integrations.monitor_program` inspects immediately, then whenever the monthly
@@ -372,3 +463,85 @@ Synthetic systems, simulated approvals, deterministic drift. The 95 months are
 structurally identical, so the monthly plan is the same ordering problem each
 time; the compute is real MCTS at width and depth 97, not a new problem each
 month. The machine must stay awake for the run.
+
+### November 4 accepted checkpoint: month 49
+
+The read-only monitor accepted 49 closed months at 10:42:18 UTC: 4,704 successful
+cells, 4,753 abstract executions and 35,616 graph-linked execution records, with
+zero integrity errors. The graph had 42,882 states, 36,896 observations and 1,905
+predictions. Month 49 used 3,576.6 planning seconds and 10.0 execution seconds;
+all 96 cells passed with 629 guarded executions, zero exploration/surprises/
+repairs, 32 drift events, and model service counts L1 30,543, L1r 1,352, L2 four.
+All 49 timing rows match the preserved monitor acceptance snapshot at
+`results/program-month49-validation.json`. The writer is still planning month 50;
+this is progress acceptance, not completion. The original two known surprises
+remain the only ones through month 49. No source, configuration, budgets or
+program output were changed for this inspection.
+
+### November 4 accepted checkpoint: month 54
+
+The read-only monitor accepted 54 closed months at 15:31:54 UTC: 5,184 successful
+cells, 5,238 abstract executions and 39,249 graph-linked records, with zero
+integrity errors. The graph had 46,995 states, 40,529 observations and 1,905
+predictions. Month 54 used 3,990.4 planning seconds and 13.4 execution seconds;
+all 96 cells passed with 630 guarded executions, zero exploration/surprises/
+repairs, 32 drift events and model service L1 30,509, L1r 1,345, L2 four.
+All 54 timing rows match results/program-month54-validation.json. The writer is
+still planning month 55; this is accepted progress, not completion. No live source,
+configuration, budgets or program output was changed by this inspection.
+
+## Final result: 95 months complete
+
+The writer (PID 39292, segment 2) closed month 95 at 02:49:11 UTC on November 6
+and exited 0; the read-only monitor confirmed `completion_current: true` at
+02:50:26 UTC. The completion gate, run December 2, returned exit 0:
+
+```powershell
+py -3.13 -m integrations.check_program --output C:/Users/reese/gats-program --months 95 --cases 2 --require-complete --json results/program-completion.json
+```
+
+- 95 closed months, every `chain_valid`; 9,120 of 9,120 cells successful;
+  9,215 abstract executions in 95 audit segments; zero integrity errors, zero
+  pending cells.
+- 69,050 graph-linked guarded executions. Final graph: 51 catalogs, 80,732
+  states, 70,330 observations, 1,905 cached predictions; graph SHA-256
+  `31c62c9c29a1981102f97d80cbffe660794b6efe0b80e194c5d3c5eddc510ee1`.
+- Twelve legacy metrics (divergences and L1/L1r/L2 service counts for months
+  1-3) predate hashed cell summaries and are retained as recorded, not
+  independently verified; the checker lists them.
+
+Learning curve. Exploration was zero in every month. The only two model
+surprises in the whole run remain the ones first met in month 6
+(t17/send_for_esignature) and month 7 (t48/register_vehicle); months 8-95 had
+none, and no month needed a plan repair. Each month added about 727 observations
+(2,007 after month 1, 70,330 after month 95) while model service stayed flat at
+roughly L1 30,500, L1r 1,345, L2 four per month, with 32 drift events (33 in
+months 6-7). Months repeat the same 48-workstream ordering problem, so this shows
+stable reuse of exact evidence across a growing graph, not generalization to new
+work.
+
+Timing. The 95 recorded monthly plans used 300,005 planning seconds (83.3 hours)
+and 962 execution seconds (16 minutes). Wall-clock time from the original start
+was about 85 hours, including the abandoned first month-4 attempt and the resume
+gap; the month-5 projection of 68.2 to 84.1 hours was close, the original
+12-hour estimate was not. Planning did not grow with graph size:
+
+| Months | Median plan (s) | Min | Max | Median exec (s) | Observations at end |
+|---|---|---|---|---|---|
+| 1-10 | 3,454 | 2,720 | 3,953 | 9.1 | 8,550 |
+| 11-20 | 2,932 | 2,769 | 3,826 | 8.0 | 15,819 |
+| 21-30 | 2,904 | 2,150 | 3,284 | 8.5 | 23,088 |
+| 31-40 | 3,411 | 2,484 | 3,893 | 10.2 | 30,354 |
+| 41-50 | 3,566 | 2,725 | 4,307 | 11.7 | 37,622 |
+| 51-60 | 3,309 | 2,757 | 4,812 | 12.7 | 44,889 |
+| 61-70 | 2,834 | 2,688 | 3,082 | 9.5 | 52,158 |
+| 71-80 | 2,873 | 2,818 | 2,894 | 8.6 | 59,426 |
+| 81-90 | 2,900 | 2,797 | 3,489 | 8.9 | 66,695 |
+| 91-95 | 3,329 | 3,297 | 3,445 | 10.9 | 70,330 |
+
+Planning time does not trend with month number or graph size. Host load from
+other work on the machine was not recorded, so the spread (2,150 to 4,812 s) is
+unexplained.
+Per-month rows are in `C:\Users\reese\gats-program\report.json`
+(`month_reports`). No source, configuration, budgets or program output were
+changed after launch.
